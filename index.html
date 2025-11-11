@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股市心理學：主力與散戶的博弈遊戲</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav li {
+            margin: 0 20px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav a:hover {
+            color: #3498db;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px 0;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+        }
+
+        .section h2 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section h3 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.8rem;
+            color: #34495e;
+            margin: 30px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h4 {
+            font-size: 1.3rem;
+            color: #3498db;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .comparison-table tr:hover {
+            background: #e8f4f8;
+            transition: background 0.3s ease;
+        }
+
+        /* Three Act Structure */
+        .act-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .act-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .act-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .act-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .act-card.act-1 {
+            border-left-color: #e74c3c;
+        }
+
+        .act-card.act-2 {
+            border-left-color: #f39c12;
+        }
+
+        .act-card.act-3 {
+            border-left-color: #27ae60;
+        }
+
+        .act-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .act-number {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Key Points */
+        .key-points {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .key-points h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .key-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-points li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .key-points li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-demo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .demo-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .demo-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .demo-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 25px;
+                margin-bottom: 30px;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .act-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 15px 10px;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .nav li {
+                margin: 5px 0;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1>股市心理學</h1>
+                <p class="subtitle">主力與散戶的博弈遊戲：一個初學者指南</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <ul>
+                <li><a href="#introduction"><i class="fas fa-play"></i> 引言</a></li>
+                <li><a href="#players"><i class="fas fa-users"></i> 玩家分析</a></li>
+                <li><a href="#playbook"><i class="fas fa-book"></i> 主力劇本</a></li>
+                <li><a href="#trap"><i class="fas fa-exclamation-triangle"></i> 散戶陷阱</a></li>
+                <li><a href="#strategy"><i class="fas fa-lightbulb"></i> 新思維</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section id="introduction" class="section fade-in">
+                <h2><i class="fas fa-eye"></i> 引言：股市的幕後操縱者</h2>
+                
+                <p class="highlight-box">
+                    股市並非公平競技場，而是一場精心策劃的戰略遊戲
+                </p>
+
+                <p>股市常被描繪成一個人人皆可致富的公平競爭場所。然而，現實遠比這複雜得多。市場並非平等的遊戲場地，而是一個戰略遊戲，對於不了解規則的人來說，它常常被強大的、看不見的實體所操縱。</p>
+
+                <div class="key-points">
+                    <h4><i class="fas fa-chess"></i> 遊戲的兩個主要玩家</h4>
+                    <ul>
+                        <li><strong>主力（市場製造者）</strong>：控制遊戲的強大力量，擁有巨額資本和資訊優勢</li>
+                        <li><strong>散戶（螞蟻）</strong>：像你我一樣的個人投資者，資源有限，通常處於劣勢地位</li>
+                    </ul>
+                </div>
+
+                <p>作為一名分析師和長期的散戶投資者，我無數次目睹了這種動態的演變。本指南的目的是揭示主力使用的三幕劇劇本。通過剖析他們的方法，新投資者可以開始理解市場的真正動態，避免常見的陷阱，並發展更現實和戰略性的視角。</p>
+            </section>
+
+            <section id="players" class="section fade-in">
+                <h2><i class="fas fa-users"></i> 玩家分析：主力 vs 散戶</h2>
+
+                <p>要理解這個遊戲，你必須首先了解玩家以及他們之間深刻的權力不對稱。</p>
+
+                <h3><i class="fas fa-crown"></i> 誰是主力？</h3>
+                <p>主力不是一個人，而是一個協調運作的群體，執行長期戰略計劃，通常稱為「操作」。他們的權力來自三個不同的優勢：</p>
+
+                <div class="key-points">
+                    <h4><i class="fas fa-bullseye"></i> 主力的三大優勢</h4>
+                    <ul>
+                        <li><strong>巨額資本</strong>：擁有數百億的資金，能夠買入足夠的股份來影響和控制股票價格</li>
+                        <li><strong>資訊優勢</strong>：與公司內部人士有聯繫，提前獲知重大新聞或企業發展</li>
+                        <li><strong>長期策略</strong>：操作持續數月甚至數年，目標是累積公司的控制性股權</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-user"></i> 誰是散戶？</h3>
+                <p>散戶是市場的個人參與者。雖然人數眾多，但他們的行動缺乏協調且常常可以預測：</p>
+
+                <div class="key-points">
+                    <h4><i class="fas fa-chart-line"></i> 散戶的典型特徵</h4>
+                    <ul>
+                        <li>通常在股票已經經歷顯著價格上漲後才發現它，被炒作吸引</li>
+                        <li>容易受到恐懼和恐慌的影響，經常在主力製造的價格波動期間被「震出」</li>
+                        <li>過度信任大眾媒體報導，將新聞標題視為買賣的可靠指標</li>
+                    </ul>
+                </div>
+
+                <h3><i class="fas fa-balance-scale"></i> 兩種投資者的對比</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>屬性</th>
+                            <th>主力</th>
+                            <th>散戶</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>資本</strong></td>
+                            <td>巨大、協調的資金（數十億）</td>
+                            <td>有限、個人資金</td>
+                        </tr>
+                        <tr>
+                            <td><strong>資訊獲取</strong></td>
+                            <td>內部消息、新聞發布前資訊</td>
+                            <td>公開新聞、大眾媒體報導</td>
+                        </tr>
+                        <tr>
+                            <td><strong>時間跨度</strong></td>
+                            <td>長期（數月到數年）</td>
+                            <td>短期，通常是反應性的</td>
+                        </tr>
+                        <tr>
+                            <td><strong>主要影響</strong></td>
+                            <td>創造新聞；操縱價格</td>
+                            <td>對新聞做出反應；跟隨價格趨勢</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="playbook" class="section fade-in">
+                <h2><i class="fas fa-book"></i> 主力的劇本：三幕劇</h2>
+
+                <p>市場操縱並非隨機的，它遵循一個可預測的三階段循環，旨在將財富從不知情的人轉移到知情的人手中。</p>
+
+                <div class="act-container">
+                    <div class="act-card act-1">
+                        <div class="act-title">
+                            <div class="act-number">1</div>
+                            第一幕：靜默收集
+                        </div>
+                        <p><strong>韓語：매집 (Maejip)</strong></p>
+                        <p>這第一幕是整個操作的基礎。在這裡，主力悄悄買入大量目標股票。這個過程可能非常漫長。</p>
+                        
+                        <h4>主要策略：</h4>
+                        <ul>
+                            <li><strong>搖樹</strong>：故意製造價格波動，迫使散戶在恐慌中賣出</li>
+                            <li><strong>吸收股份</strong>：在散戶恐懼賣出時，主力在低價吸收這些供應</li>
+                        </ul>
+                        
+                        <div class="highlight-box" style="margin-top: 20px; padding: 15px;">
+                            <strong>目標</strong>：以最低可能的價格獲得控制性股權
+                        </div>
+                    </div>
+
+                    <div class="act-card act-2">
+                        <div class="act-title">
+                            <div class="act-number">2</div>
+                            第二幕：製造炒作
+                        </div>
+                        <p>收集完成後，陷阱已經設好。主力的目標從悄悄買入轉向積極吸引公眾注意。</p>
+                        
+                        <h4>主要工具：</h4>
+                        <ul>
+                            <li><strong>價格操縱</strong>：利用巨額資本推高股價，創造高成交量和需求的假象</li>
+                            <li><strong>媒體武器化</strong>：在戰略時機發布正面新聞，為公眾提供「合理」的買入理由</li>
+                        </ul>
+                        
+                        <div class="warning-box" style="margin-top: 20px; padding: 15px;">
+                            <strong>關鍵洞察</strong>：媒體報導並非總是有機的，可以購買有利的報導
+                        </div>
+                    </div>
+
+                    <div class="act-card act-3">
+                        <div class="act-title">
+                            <div class="act-number">3</div>
+                            第三幕：大逃亡
+                        </div>
+                        <p><strong>韓語：자기네는 올라간 주식에서 털고 나오는 거</strong><br>
+                        （他們在股價上漲後出貨）</p>
+                        
+                        <p>這是最後一幕——獲利了結階段。隨著製造的炒作達到頂峰，散戶被高漲的價格和令人興奮的新聞吸引，紛紛買入。</p>
+                        
+                        <h4>分銷模式：</h4>
+                        <ul>
+                            <li>在買入狂潮中賣出大部分持股</li>
+                            <li>當賣出壓力導致價格下跌時，策略性地買入支撑價格</li>
+                            <li>可能策劃更多正面新聞，產生第二或第三波公眾買入</li>
+                            <li>在這些新浪潮中賣出更多股份</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <div class="demo-content">
+                        <h3><i class="fas fa-chart-area"></i> 主力操作循環演示</h3>
+                        <p>點擊下方按鈕，觀察主力如何通過三幕劇操作市場</p>
+                        <button class="demo-button" onclick="startDemo()">
+                            <i class="fas fa-play"></i> 開始演示
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="trap" class="section fade-in">
+                <h2><i class="fas fa-exclamation-triangle"></i> 散戶的陷阱：玩一個被操縱的遊戲</h2>
+
+                <h3><i class="fas fa-illusion"></i> 機會的幻覺</h3>
+                <p>散戶特別容易受到這種操縱，原因很簡單：他們根本誤解了媒體的角色。市場中的投資者「熱愛大眾媒體」，他們盲目信任它，相信正面的新聞文章是真正機會的信號。</p>
+
+                <div class="warning-box">
+                    <strong>關鍵洞察</strong>：等到新聞公開時，它已經不再是資訊，而是廣告，通常是由想要賣出的人付錢購買的。
+                </div>
+
+                <h3><i class="fas fa-sword-cross"></i> 零和戰鬥</h3>
+                <p>當一隻股票變得熱門並成為頭條新聞時，真正的戰鬥已經結束。主力在靜默收集階段已經確定了勝利。散戶在屏幕上看到的戰鬥不是他們和主力之間的戰鬥——而是其他後來的散戶之間的戰鬥。</p>
+
+                <div class="key-points">
+                    <h4><i class="fas fa-users-slash"></i> 散戶的困境</h4>
+                    <ul>
+                        <li>他們基本上是在彼此之間交易，爭奪殘羹剩飯</li>
+                        <li>在零和遊戲中，最終贏家已經帶著大獎離開了戰場</li>
+                        <li>後期進入的散戶最終在頂部接盤</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="strategy" class="section fade-in">
+                <h2><i class="fas fa-lightbulb"></i> 新思維：乘風破浪而非溺水</h2>
+
+                <h3><i class="fas fa-anchor"></i> 核心原則：你無法擊敗他們</h3>
+                <p>從這個分析中得出的第一個也是最重要的教訓是：「你永遠無法擊敗主力。」這不應被視為絕望的信息，而是一個關鍵的戰略認識。</p>
+
+                <div class="highlight-box">
+                    <strong>戰略轉變</strong>：目標不是打贏一場無法取勝的戰爭，而是改變視角——從成為他們的目標轉變為將他們的行動視為資訊來源。
+                </div>
+
+                <h3><i class="fas fa-compass"></i> 戰略轉變：從新聞到模式</h3>
+                <p>這種新思維需要根本性的策略改變。主要建議是將注意力從噪音轉移到潛在的行為模式上。</p>
+
+                <div class="act-container">
+                    <div class="act-card act-1">
+                        <div class="act-title">
+                            <i class="fas fa-newspaper"></i>
+                            停止追逐新聞
+                        </div>
+                        <p>認識到公開新聞是行情的結束，而不是開始。如果你根據每個人都在閱讀的頭條新聞進行投資，你已經太晚了。</p>
+                        <div class="warning-box" style="margin-top: 15px; padding: 15px;">
+                            跟隨媒體就是跟隨羊群，而主力就是以羊群為食
+                        </div>
+                    </div>
+
+                    <div class="act-card act-2">
+                        <div class="act-title">
+                            <i class="fas fa-chart-line"></i>
+                            學習他們的模式
+                        </div>
+                        <p>不要閱讀新聞，要學會閱讀圖表。專注於識別主力劇本的明顯跡象。</p>
+                        <div class="key-points" style="margin-top: 15px; padding: 15px;">
+                            <h4>尋找的模式：</h4>
+                            <ul>
+                                <li>長期靜默收集階段</li>
+                                <li>突然飆升的價格和成交量</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="act-card act-3">
+                        <div class="act-title">
+                            <i class="fas fa-crosshairs"></i>
+                            識別戰略進入點
+                        </div>
+                        <p>高級交易者的一個潛在進入點不是在最初的炒作期間，而是在主力在初次上漲後介入「支撑」價格的時刻。</p>
+                        <div class="highlight-box" style="margin-top: 15px; padding: 15px;">
+                            <strong>關鍵信號</strong>：세력이 올렸다가 날려오고 바치는 그 지점（主力推高後回落支撑的那個點）
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <h4><i class="fas fa-telescope"></i> 從受害者到觀察者</h4>
+                    <ul>
+                        <li>股市不僅僅是數字和資產負債表，它有著由強大操盤手推動的深層心理學</li>
+                        <li>要成功，你必須從成為這種心理學的反應性受害者轉變為冷靜和超然的觀察者</li>
+                        <li>真正的市場意識不是來自跟隨群眾和媒體，而是來自理解看不見的玩家的模式</li>
+                        <li>學會駕馭他們不可避免地創造的浪潮</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-chart-line"></i> 股市心理學指南 - 理解市場，保護自己，尋找機會</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Interactive demo
+        function startDemo() {
+            const button = document.querySelector('.demo-button');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 演示進行中...';
+            button.disabled = true;
+            
+            // Simulate demo process
+            setTimeout(() => {
+                alert('演示完成！\n\n這個簡化的演示展示了主力如何通過三幕劇操作市場：\n\n1. 靜默收集 - 在低價吸收籌碼\n2. 製造炒作 - 推高價格吸引散戶\n3. 分銷出貨 - 在高價賣給散戶\n\n理解這個循環是避免成為最後一個接盤者的關鍵。');
+                
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 2000);
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        window.addEventListener('scroll', handleScrollAnimations);
+        window.addEventListener('load', handleScrollAnimations);
+        
+        // Initial check for elements already in view
+        handleScrollAnimations();
+    </script>
+</body>
+</html>
